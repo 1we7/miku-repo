@@ -1,0 +1,50 @@
+.nav-btn[data-page="vocalremover"], .nav-btn[data-page="captions"], .nav-btn[data-page="autobeat"] { display: none !important; }
+#ai-nav { flex-shrink: 0; flex-wrap: nowrap; }
+#ai-nav .chip { flex: 1 1 auto; min-width: 0; padding: 6px 3px; font-size: 11.5px; white-space: nowrap; }
+.page-back-btn[data-back="more"] { display: none; }
+#page-lalal .field-group { margin: 0; }
+#page-lalal select { width: 100%; }
+#page-lalal .check-row[hidden], #page-lalal [hidden] { display: none !important; }
+#ll-op { flex-wrap: nowrap; }
+#ll-op .chip { padding: 6px 3px; font-size: 11.5px; white-space: nowrap; }
+.ll-stems { display: grid; grid-template-columns: repeat(auto-fill, minmax(86px, 1fr)); gap: 6px; }
+.ll-stem { height: 32px; border: 0; border-radius: 999px; background: var(--surface2); color: var(--muted); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+.ll-stem.on { background: rgba(var(--accent-rgb), .25); color: var(--accent-soft-text); }
+.ll-files { font-size: 11.5px; color: var(--muted); word-break: break-all; line-height: 1.6; }
+.ll-row { display: flex; gap: 6px; align-items: center; }
+.ll-row > input, .ll-row > select { flex: 1; min-width: 0; }
+.ll-row > .secondary-btn { flex: 1; }
+.ll-row > .mk-btn { display: flex; align-items: center; justify-content: center; }
+.ll-row > .mk-btn svg { width: 15px; height: 15px; }
+.ai-input { width: 100%; box-sizing: border-box; padding: 9px 12px; border-radius: 10px; border: 0; background: var(--surface2); color: var(--text); font: inherit; }
+.mk-ic { width: 14px; height: 14px; vertical-align: -2px; }
+#page-utils .ai-input, #page-textlib .ai-input { margin-bottom: 6px; }
+#mk-sw { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.mk-swatch { width: 30px; height: 30px; border-radius: 9px; border: 1px solid #fff3; cursor: pointer; }
+#mk-anims, #mk-mine { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+.mk-tile { position: relative; background: var(--surface2); border: 0; border-radius: 10px; color: var(--muted); padding: 8px; cursor: pointer; font: inherit; overflow: hidden; }
+.mk-tile span { display: block; font-size: 11px; }
+.mk-demo { display: block; height: 34px; width: 100%; object-fit: contain; line-height: 34px; font-size: 18px; color: var(--text); }
+.mk-demo .mk-ic { width: 20px; height: 20px; }
+.mk-del { position: absolute; top: 4px; right: 4px; }
+
+
+@keyframes mkpop { 0% { transform: scale(0); } 20% { transform: scale(1.2); } 30%, 100% { transform: scale(1); } }
+@keyframes mkslide { 0% { transform: translateY(30px); opacity: 0; } 30%, 100% { transform: none; opacity: 1; } }
+@keyframes mkfade { 0% { opacity: 0; } 45%, 100% { opacity: 1; } }
+@keyframes mktype { 0% { clip-path: inset(0 100% 0 0); } 55%, 100% { clip-path: inset(0); } }
+@keyframes mkblur { 0% { filter: blur(9px); opacity: 0; } 40%, 100% { filter: none; opacity: 1; } }
+#mk-msg { position: fixed; left: 12px; right: 12px; bottom: 12px; padding: 9px 12px; border-radius: 10px; background: #2a2540; color: #fff; z-index: 100; display: none; }
+#mk-msg.on { display: block; }
+.mk-btn { width: 36px; height: 36px; flex-shrink: 0; border: 0; border-radius: 50%; background: var(--surface2); color: var(--text); cursor: pointer; }
+.mk-star { position: absolute; top: 4px; left: 4px; } .mk-star.on { color: #f5c451; } .mk-star.on svg { fill: currentColor; } .mk-del.armed { color: #ff6b7a; }
+
+#ai-nav { margin-bottom: 10px; }
+/* apercus : figes, ils ne jouent que sur la tuile survolee */
+.mk-tile:hover .mk-pop { animation: mkpop 1.8s infinite; } .mk-tile:hover .mk-slide { animation: mkslide 1.8s infinite; } .mk-tile:hover .mk-fade { animation: mkfade 1.8s infinite; }
+.mk-tile:hover .mk-type { animation: mktype 1.8s steps(4) infinite; } .mk-tile:hover .mk-blur { animation: mkblur 1.8s infinite; }
+.sil-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; font-size: 12px; } .sil-row .ai-input { width: 84px; margin: 0; }
+.sil-presets { display: flex; gap: 4px; margin: 6px 0; } .sil-presets .tab-btn { flex: 1; font-size: 11px; }
+#bug-text { resize: vertical; }
+#upd-pill { position: fixed; right: 10px; bottom: 10px; z-index: 90; display: flex; align-items: center; gap: 6px; padding: 6px 8px 6px 10px; border-radius: 999px; background: #2a2540; color: #fff; font-size: 11px; cursor: pointer; }
+#upd-pill button { background: none; border: 0; color: inherit; cursor: pointer; padding: 0; display: flex; }

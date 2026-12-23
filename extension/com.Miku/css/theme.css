@@ -1,0 +1,100 @@
+/* ============================================================================
+   KIZU — THEME (design tokens)
+   ============================================================================
+   Ce fichier est le SEUL endroit à modifier pour changer l'apparence de toute
+   l'extension : couleurs, arrondis, ombres, police. Tout le reste du CSS
+   (styles.css) ne fait QUE lire ces variables — change une valeur ici, et
+   chaque bouton/carte/icône qui l'utilise se met à jour automatiquement,
+   partout dans l'extension, sans avoir à chercher où chaque chose est stylée.
+
+   Chaque section ci-dessous est indépendante. Pour changer un aspect précis :
+     1. Couleurs de fond ................ ambiance générale (sombre/clair)
+     2. Couleurs de texte ................ lisibilité du texte
+     3. Couleur d'accent ................. la couleur "de marque" (boutons,
+                                            onglet actif...) — modifiable aussi
+                                            en direct depuis l'onglet Settings
+     4. Couleurs d'état .................. succès / erreur
+     5. Arrondis ......................... angles des cartes/boutons/champs
+     6. Ombres ........................... profondeur des cartes
+     7. Typographie ...................... police et graisses de texte
+   ============================================================================ */
+
+:root {
+
+  /* ── 1. COULEURS DE FOND ────────────────────────────────────────────────
+     --bg       : fond général du panel
+     --surface  : cartes (le conteneur principal de chaque bloc)
+     --surface2 : à l'intérieur d'une carte (lignes de liste, champs)
+     --surface3 : survol / état actif
+     --border   : traits fins autour des cartes/champs
+  ────────────────────────────────────────────────────────────────────── */
+  --bg:         #0A0D14;
+  --surface:    #12161F;
+  --surface2:   #1A1F2B;
+  --surface3:   #232A3A;
+  --border:     #262D3D;
+
+  /* ── 2. COULEURS DE TEXTE ────────────────────────────────────────────── */
+  --text:       #F3F5F9;  /* texte principal */
+  --muted:      #8B93A8;  /* texte secondaire (labels, méta-infos) */
+  --dim:        #565E70;  /* texte tertiaire (indices, placeholders) */
+
+  /* ── 3. COULEUR D'ACCENT ─────────────────────────────────────────────────
+     Utilisée pour les boutons principaux, l'onglet actif, les icônes mises
+     en avant. --accent-dim est une version transparente de --accent utilisée
+     pour les fonds légers (ex. bouton "actif" discret). --accent-text est la
+     couleur du texte posé SUR un fond --accent (blanc si l'accent est
+     sombre, change-le en noir si tu choisis un accent très clair).
+  ────────────────────────────────────────────────────────────────────── */
+  --accent:      #4C8DFF;
+  --accent-dim:  rgba(76, 141, 255, 0.16);
+  --accent-text: #ffffff;
+
+  /* ── 4. COULEURS D'ÉTAT ──────────────────────────────────────────────── */
+  --success: #34D399;
+  --danger:  #FB7185;
+
+  /* ── 5. ARRONDIS ─────────────────────────────────────────────────────────
+     --radius-lg   : cartes (les gros blocs de chaque page)
+     --radius      : champs de texte, lignes de liste
+     --radius-sm   : petits éléments (puces d'icône, chips)
+     --radius-pill : boutons et onglets en forme de pilule (bords 100% ronds)
+  ────────────────────────────────────────────────────────────────────── */
+  --radius-lg:   20px;
+  --radius:      14px;
+  --radius-sm:   10px;
+  --radius-pill: 999px;
+
+  /* ── 6. OMBRES ───────────────────────────────────────────────────────────
+     Donnent un peu de profondeur aux cartes (effet "verre" léger). Mets ces
+     deux valeurs à "none" si tu préfères un rendu totalement plat.
+  ────────────────────────────────────────────────────────────────────── */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 26px rgba(0, 0, 0, 0.35);
+  --shadow-pop:  0 14px 32px rgba(0, 0, 0, 0.45);
+
+  /* ── 7. TYPOGRAPHIE ──────────────────────────────────────────────────── */
+  --font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ── Thème clair (activé depuis Settings > Appearance) ──────────────────── */
+html[data-theme="light"] {
+  --bg:         #EEF1F6;
+  --surface:    #FFFFFF;
+  --surface2:   #F4F6FA;
+  --surface3:   #E8ECF3;
+  --border:     #DCE1EA;
+
+  --text:       #12151C;
+  --muted:      #666F82;
+  --dim:        #99A1B3;
+
+  --accent:      #3B7BFF;
+  --accent-dim:  rgba(59, 123, 255, 0.12);
+  --accent-text: #ffffff;
+
+  --success: #16A34A;
+  --danger:  #DC2626;
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 8px 20px rgba(20, 30, 60, 0.08);
+  --shadow-pop:  0 10px 24px rgba(20, 30, 60, 0.12);
+}

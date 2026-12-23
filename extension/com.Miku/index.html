@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html data-theme="dark">
+<head>
+  <title>Miku</title>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/assets.css">
+  <link rel="stylesheet" href="css/look.css">
+  <link rel="stylesheet" href="css/icons.css">
+  <script src="js/CSInterface.js"></script>
+  <script src="js/host.js"></script>
+  <script src="js/appearance.js" defer></script>
+  <script src="js/extras.js" defer></script>
+  <script src="js/curves.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/aitools.css">
+  <script src="js/aitools.js" defer></script>
+  <script src="js/lalal.js" defer></script>
+  <script src="js/tools.js" defer></script>
+  <script src="js/silence.js" defer></script>
+  <script src="js/support.js" defer></script>
+  <script src="js/motion.js" defer></script>
+</head>
+<body>
+<div id="bg"><img id="bg-img" alt="" hidden><video id="bg-video" autoplay loop muted playsinline hidden></video><div id="bg-shade"></div></div>
+<div id="app">
+
+  <!-- HEADER -->
+  <div id="header">
+    <div class="app-name" id="page-title">Download</div>
+  </div>
+
+  <!-- CONTENT -->
+  <div id="content">
+
+    <div class="chips" id="add-nav" hidden><button class="chip" data-add="effects">Effects</button><button class="chip" data-add="sfx">SFX</button><button class="chip" data-add="overlay">Overlay</button><button class="chip" data-add="flowframe">FlowFrame</button><button class="chip" data-add="projectfiles">Projects</button></div>
+
+    <div class="chips" id="ai-nav" hidden><button class="chip" data-ai="autobeat">Beats</button><button class="chip" data-ai="captions">Captions</button><button class="chip" data-ai="vocals">Vocals</button><button class="chip" data-ai="lalal">LALAL.AI</button></div>
+
+    <!-- ══════════════ PAGE: DOWNLOAD ══════════════ -->
+    <div class="page active" id="page-download">
+      <div class="chips dl-nav"><button class="chip active" data-dl="new">Download</button><button class="chip" data-dl="history">History</button></div>
+      <div class="dl-section" id="dl-new">
+
+      <div id="dep-banner" class="dep-banner hidden">
+        <div class="dep-banner-row">
+          <span class="dep-banner-title" id="dep-banner-title">Missing dependencies</span>
+        </div>
+        <div class="dep-banner-list" id="dep-banner-list"></div>
+      </div>
+
+      <div class="card">
+        <!-- TABS -->
+        <div class="tabs" id="tabs">
+          <button class="tab-btn active" data-mode="video">Video</button>
+          <button class="tab-btn" data-mode="mute">Mute</button>
+          <button class="tab-btn" data-mode="audio">Audio</button>
+          <button class="tab-btn" data-mode="gallery">Gallery</button>
+        </div>
+
+        <!-- FORMAT (dépend de l'onglet actif) -->
+        <div class="format-row" id="format-row-video">
+          <span class="format-label">Format</span>
+          <div class="format-tabs" data-group="video">
+            <button class="format-btn active" data-format="mp4">MP4</button>
+            <button class="format-btn" data-format="mov">ProRes 422</button>
+          </div>
+        </div>
+        <div class="format-row" id="format-row-audio">
+          <span class="format-label">Format</span>
+          <div class="format-tabs" data-group="audio">
+            <button class="format-btn" data-format="mp3">MP3</button>
+            <button class="format-btn active" data-format="wav">WAV</button>
+          </div>
+        </div>
+
+        <!-- MORE OPTIONS (Quality y vit aussi maintenant, pour désencombrer
+             la vue par défaut — tout reste accessible en un clic) -->
+        <div class="more-header" id="more-header">
+          <div class="more-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg>
+          </div>
+          <div class="more-text">
+            <div class="more-title">More options</div>
+            <div class="more-subtitle" id="more-subtitle">Quality, playlist, subtitles, and thumbnail settings</div>
+          </div>
+          <div class="chevron" id="more-chevron">&#9662;</div>
+        </div>
+        <div class="more-panel" id="more-panel">
+          <div class="format-row" id="quality-row-video">
+            <span class="format-label">Quality</span>
+            <select class="quality-select" id="quality-select">
+              <option value="best" selected>Best available</option>
+              <option value="2160">2160p (4K)</option>
+              <option value="1080">1080p</option>
+              <option value="720">720p</option>
+              <option value="480">480p</option>
+            </select>
+          </div>
+          <label class="check-row" id="opt-playlist-row"><input type="checkbox" id="opt-playlist"><span>Download full playlist</span></label>
+          <label class="check-row" id="opt-subtitles-row"><input type="checkbox" id="opt-subtitles"><span>Download subtitles</span></label>
+          <label class="check-row" id="opt-thumbnail-row"><input type="checkbox" id="opt-thumbnail"><span>Embed / save thumbnail</span></label>
+        </div>
+
+        <!-- URL -->
+        <div class="url-row">
+          <input type="text" id="url-input" placeholder="Enter video URL" autocomplete="off" spellcheck="false">
+          <button id="paste-btn" class="icon-btn url-icon-btn" title="Paste from clipboard">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+          </button>
+        </div>
+
+        <!-- DOWNLOAD / CANCEL -->
+        <div class="action-row">
+          <button id="download-btn" class="download-btn">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 2v8M4.5 7.2 8 10.7l3.5-3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M3 13.2h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span>Download</span>
+          </button>
+          <button id="cancel-btn" class="cancel-btn" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="8" height="8" rx="1.3" fill="currentColor"/>
+            </svg>
+            <span>Cancel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Statut compact (le détail complet est dans l'onglet Console) -->
+      <div class="card status-compact">
+        <div class="status-top">
+          <div class="state-label" id="state-label-mini">Ready</div>
+          <div class="detail-label" id="detail-label-mini"></div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill-mini"></div></div>
+        <button id="open-folder-btn" class="secondary-btn">Open Folder</button>
+      </div>
+      </div>
+      <div class="dl-section" id="page-history" hidden>
+      <div class="history-search-row">
+        <input type="text" id="history-search" placeholder="Search downloads..." autocomplete="off" spellcheck="false">
+      </div>
+      <div class="card">
+        <div class="history-section-header">
+          <div class="settings-section-title">Video</div>
+        </div>
+        <div class="history-list" id="history-list-video">
+          <div class="history-empty">No videos yet</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="settings-section-title">Audio</div>
+        <div class="history-list" id="history-list-audio">
+          <div class="history-empty">No audio yet</div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ══════════════ PAGE: HISTORY ══════════════ -->
+    <div class="page" id="page-captions" hidden>
+      <button class="page-back-btn" data-back="more">More</button>
+
+      <div class="card">
+        <div class="settings-section-title">Environment</div>
+        <div class="whisper-status-row">
+          <span class="whisper-status-label">Python 3</span>
+          <span class="whisper-status-value" id="status-python">Checking...</span>
+        </div>
+        <div class="whisper-status-row">
+          <span class="whisper-status-label">OpenAI Whisper</span>
+          <span class="whisper-status-value" id="status-whisper">Checking...</span>
+        </div>
+        <button class="secondary-btn" id="whisper-install-btn">Install dependencies (official sources)</button>
+        <div class="whisper-hint">Python from python.org &middot; Whisper from PyPI (openai-whisper)</div>
+      </div>
+
+      <div class="card">
+        <div class="settings-section-title">Whisper Models</div>
+        <div class="whisper-model-list" id="whisper-model-list">
+          <!-- rempli par JS -->
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="settings-section-title">Generate Captions</div>
+
+        <div class="field-group">
+          <label class="field-label">Audio / video file</label>
+          <div class="field-input-row">
+            <input type="text" id="captions-audio-path" placeholder="No file selected" readonly>
+            <button class="browse-btn" id="captions-browse-audio">&#8230;</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Model</label>
+          <select id="captions-model-select" class="quality-select" style="width:100%"></select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Words per line</label>
+          <input type="number" id="captions-words-per-line" class="field-input-row-number" min="1" max="20" value="6">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Language</label>
+          <select id="captions-language-select" class="quality-select" style="width:100%">
+            <option value="auto" selected>Auto-detect</option>
+            <option value="en">English</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+            <option value="de">German</option>
+            <option value="it">Italian</option>
+            <option value="pt">Portuguese</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="zh">Chinese</option>
+            <option value="ru">Russian</option>
+            <option value="ar">Arabic</option>
+            <option value="hi">Hindi</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Animation <span class="field-hint">(beta, optional)</span></label>
+          <div class="field-input-row">
+            <input type="text" id="captions-ffx-path" placeholder="No .ffx preset selected" readonly>
+            <button class="browse-btn" id="captions-browse-ffx">&#8230;</button>
+            <button class="browse-btn" id="captions-clear-ffx" title="Remove">&times;</button>
+          </div>
+          <div class="whisper-hint">If set, applied to every caption layer + extra time added for the fade out</div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Glow FFX <span class="field-hint">(optional, independent of Animation)</span></label>
+          <div class="field-input-row">
+            <input type="text" id="captions-glow-ffx-path" placeholder="No .ffx preset selected" readonly>
+            <button class="browse-btn" id="captions-browse-glow-ffx">&#8230;</button>
+            <button class="browse-btn" id="captions-clear-glow-ffx" title="Remove">&times;</button>
+          </div>
+          <div class="whisper-hint">Can be used alone, combined with Animation, or not at all</div>
+        </div>
+
+        <div class="action-row">
+          <button id="generate-captions-btn" class="download-btn">
+            <span>Generate Captions</span>
+          </button>
+          <button id="captions-cancel-btn" class="cancel-btn" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="8" height="8" rx="1.3" fill="currentColor"/>
+            </svg>
+            <span>Cancel</span>
+          </button>
+        </div>
+
+        <div class="status-top">
+          <div class="state-label" id="captions-state-label">Ready</div>
+          <div class="detail-label" id="captions-detail-label"></div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="captions-progress-fill"></div></div>
+        <textarea id="captions-log" readonly spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <!-- ══════════════ PAGE: UTILS ══════════════ -->
+    <div class="page" id="page-curves" hidden>
+      <div class="card">
+        <svg id="curve-svg" viewBox="0 36 240 240">
+          <path class="curve-grid" d="M12 48H228V264H12Z M12 156H228 M120 48V264"/>
+          <line id="curve-l1" class="curve-arm" x1="12" y1="264"/><line id="curve-l2" class="curve-arm" x1="228" y1="48"/>
+          <path id="curve-path"/>
+          <circle id="curve-dot" r="4"/>
+          <circle id="curve-h1" class="curve-handle" r="8"/><circle id="curve-h2" class="curve-handle" r="8"/>
+        </svg>
+        <div class="curve-row"><button class="secondary-btn" id="curve-apply">Apply to keyframes</button><button class="secondary-btn" id="curve-read" data-ic="pipette" title="Copy the curve of 2 selected keyframes" aria-label="Copy curve from keyframes"></button></div>
+        <div class="whisper-hint" id="curve-status">Select 2 or more keyframes</div>
+        <div class="curve-row"><input type="text" class="list-search" id="curve-name" placeholder="Name this curve" maxlength="30"><button class="secondary-btn" id="curve-save">Save</button></div>
+      </div>
+      <input type="text" class="list-search" id="curve-search" placeholder="Search curves...">
+      <div id="curve-presets"></div>
+      <button class="secondary-btn" id="curve-restore" hidden>Restore default presets</button>
+    </div>
+
+    <div class="page" id="page-utils" hidden>
+
+      <div class="card">
+        <div class="settings-section-title">Anchor point</div>
+        <div class="anchor-grid">
+          <button class="secondary-btn" data-anchor="0,0" data-ic="arrow-up-left" title="Anchor top left" aria-label="Anchor top left"></button>
+          <button class="secondary-btn" data-anchor="0.5,0" data-ic="arrow-up" title="Anchor top" aria-label="Anchor top"></button>
+          <button class="secondary-btn" data-anchor="1,0" data-ic="arrow-up-right" title="Anchor top right" aria-label="Anchor top right"></button>
+          <button class="secondary-btn" data-anchor="0,0.5" data-ic="arrow-left" title="Anchor left" aria-label="Anchor left"></button>
+          <button class="secondary-btn" data-anchor="0.5,0.5" data-ic="crosshair" title="Anchor center" aria-label="Anchor center"></button>
+          <button class="secondary-btn" data-anchor="1,0.5" data-ic="arrow-right" title="Anchor right" aria-label="Anchor right"></button>
+          <button class="secondary-btn" data-anchor="0,1" data-ic="arrow-down-left" title="Anchor bottom left" aria-label="Anchor bottom left"></button>
+          <button class="secondary-btn" data-anchor="0.5,1" data-ic="arrow-down" title="Anchor bottom" aria-label="Anchor bottom"></button>
+          <button class="secondary-btn" data-anchor="1,1" data-ic="arrow-down-right" title="Anchor bottom right" aria-label="Anchor bottom right"></button>
+        </div>
+        <div class="whisper-hint">Moves the anchor point of the selected layers, they stay in place</div>
+      </div>
+
+      <div class="card">
+        <div class="settings-section-title">Layers</div>
+        <div class="tile-grid">
+          <button class="secondary-btn util-tile" id="utils-precompose" data-ic="layers" title="Precompose selected layers individually"><span>Precompose</span></button>
+          <button class="secondary-btn util-tile" id="utils-adjust-keyframes" data-ic="move-horizontal" title="Adjust keyframes to layer duration"><span>Fit keyframes</span></button>
+          <button class="secondary-btn util-tile" id="utils-trim" data-ic="scissors" title="Trim selected layers to the work area"><span>Trim to area</span></button>
+          <button class="secondary-btn util-tile" id="utils-adjust-layer-beats" data-ic="magnet" title="Adjust layer to nearest beats (needs markers)"><span>Snap to beats</span></button>
+          <button class="secondary-btn util-tile" id="utils-sequence" data-ic="audio-lines" title="One layer per beat, from the playhead"><span>Sequence beats</span></button>
+          <button class="secondary-btn util-tile" id="utils-stagger" data-ic="chart-no-axes-gantt" title="Offset each layer by N frames"><span>Stagger</span></button>
+        </div>
+        <label class="stagger-row">Stagger offset (frames)<input type="number" id="utils-stagger-frames" value="3" step="1"></label>
+      </div>
+
+      <div class="card">
+        <div class="settings-section-title">Create</div>
+        <div class="tile-grid four">
+          <button class="secondary-btn util-tile" id="utils-adjustment" data-ic="sliders-horizontal"><span>Adjustment</span></button>
+          <button class="secondary-btn util-tile" id="utils-null" data-ic="square-dashed"><span>Null</span></button>
+          <button class="secondary-btn util-tile" id="utils-camera" data-ic="video"><span>Camera</span></button>
+          <button class="secondary-btn util-tile" id="utils-shape" data-ic="shapes"><span>Shape</span></button>
+        </div>
+        <div class="utils-solid-row">
+          <input type="color" id="utils-solid-color" value="#ffffff">
+          <button class="secondary-btn utils-btn utils-solid-btn" id="utils-solid" data-ic="square">Create Solid</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="settings-section-title">Project</div>
+        <div class="tile-grid">
+          <button class="secondary-btn util-tile" id="utils-organize" data-ic="folder-tree" title="Sorts root items into folders, nothing is deleted"><span>Organize</span></button>
+          <button class="secondary-btn util-tile" id="utils-frame" data-ic="image-down" title="Save the frame at the playhead as PNG"><span>Save frame</span></button>
+          <button class="secondary-btn util-tile" id="utils-purge" data-ic="trash-2" title="Clear After Effects cache"><span>Clear cache</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ PAGE: EFFECTS ══════════════ -->
+    <div class="page" id="page-comps" hidden>
+      <div class="card">
+        <div class="settings-section-title">Save a comp</div>
+        <input type="text" class="list-search" id="comp-name" placeholder="Name (optional)">
+        <button class="download-btn" id="comp-save">Save timeline comp</button>
+        <div class="whisper-hint">Saves the comp open in the timeline, or the precomp selected in it &middot; nested comps and media are included</div>
+      </div>
+      <div class="card">
+        <div class="settings-section-title">Library</div>
+        <input type="search" class="list-search" id="search-comps" placeholder="Search...">
+        <div class="history-list" id="comps-list"></div>
+        <div class="action-row"><button class="secondary-btn" id="comp-folder">Open folder</button><button class="secondary-btn" id="comp-change">Change folder</button></div>
+      </div>
+    </div>
+
+    <div class="page" id="page-effects" hidden>
+
+      <div class="card">
+        <div class="settings-section-title">Effects Folder</div>
+        <div class="field-input-row">
+          <input type="text" id="effects-folder-path" placeholder="No folder selected" readonly>
+          <button class="browse-btn" id="effects-browse-folder">&#8230;</button>
+        </div>
+        <div class="whisper-hint">Click a preset below to apply it to the selected layer(s)</div>
+      </div>
+
+      <div class="card">
+        <div class="settings-section-title">Presets</div>
+        <input type="search" class="list-search" id="search-effects" placeholder="Search...">
+        <div class="history-list" id="effects-list">
+          <div class="history-empty">No .ffx files found</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ PAGE: AUTOBEAT ══════════════ -->
+    <div class="page" id="page-autobeat" hidden>
+      <button class="page-back-btn" data-back="more">More</button>
+
+      <div class="card">
+        <div class="settings-section-title">Environment</div>
+        <div class="whisper-status-row">
+          <span class="whisper-status-label">librosa</span>
+          <span class="whisper-status-value" id="status-librosa">Checking...</span>
+        </div>
+        <button class="secondary-btn" id="autobeat-install-btn">Install dependencies</button>
+        <div class="whisper-hint">Uses the same Python as Auto Captions &middot; librosa from PyPI</div>
+      </div>
+
+      <div class="card">
+        <div class="settings-section-title">Generate</div>
+
+        <div class="field-group">
+          <label class="field-label">Music file</label>
+          <div class="field-input-row">
+            <input type="text" id="autobeat-audio-path" placeholder="No file selected" readonly>
+            <button class="browse-btn" id="autobeat-browse-audio">&#8230;</button>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="generate-beat-btn" class="download-btn">
+            <span>Generate Beat</span>
+          </button>
+          <button id="autobeat-cancel-btn" class="cancel-btn" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="8" height="8" rx="1.3" fill="currentColor"/>
+            </svg>
+            <span>Cancel</span>
+          </button>
+        </div>
+
+        <div class="status-top">
+          <div class="state-label" id="autobeat-state-label">Ready</div>
+          <div class="detail-label" id="autobeat-detail-label"></div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="autobeat-progress-fill"></div></div>
+        <textarea id="autobeat-log" readonly spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <!-- ══════════════ PAGE: VOCAL REMOVER ══════════════ -->
+    <div class="page" id="page-vocalremover" hidden>
+
+      <div class="card">
+        <div class="settings-section-title">Environment</div>
+        <div class="whisper-status-row">
+          <span class="whisper-status-label">demucs</span>
+          <span class="whisper-status-value" id="status-demucs">Checking...</span>
+        </div>
+        <button class="secondary-btn" id="vocalremover-install-btn">Install dependencies</button>
+        <div class="whisper-hint">Installs Python first if needed &middot; demucs from PyPI</div>
+      </div>
+
+      <div class="card" id="vocal-models">
+        <button class="settings-section-title fold-btn" id="vocal-models-toggle" aria-expanded="true">Models</button>
+        <div class="whisper-model-list" id="demucs-model-list">
+          <!-- rempli par JS -->
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="settings-section-title">Remove Music, Keep Vocals</div>
+
+        <div class="field-group">
+          <label class="field-label">Audio file (mp3 / wav)</label>
+          <div class="field-input-row">
+            <input type="text" id="vocalremover-audio-path" placeholder="No file selected" readonly>
+            <button class="browse-btn" id="vocalremover-browse-audio">&#8230;</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Model</label>
+          <select id="vocalremover-model-select" class="quality-select" style="width:100%"></select>
+        </div>
+
+        <div class="action-row">
+          <button id="generate-vocals-btn" class="download-btn">
+            <span>Remove Music</span>
+          </button>
+          <button id="vocalremover-cancel-btn" class="cancel-btn" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="4" width="8" height="8" rx="1.3" fill="currentColor"/>
+            </svg>
+            <span>Cancel</span>
+          </button>
+        </div>
+
+        <div class="status-top">
+          <div class="state-label" id="vocalremover-state-label">Ready</div>
+          <div class="detail-label" id="vocalremover-detail-label"></div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="vocalremover-progress-fill"></div></div>
+        <textarea id="vocalremover-log" readonly spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <!-- ══════════════ PAGE: SFX ══════════════ -->
+    <div class="page" id="page-sfx" hidden>
+
+      <div class="card">
+        <div class="settings-section-title">SFX Folder</div>
+        <div class="field-input-row">
+          <input type="text" id="sfx-folder-path" placeholder="No folder selected" readonly>
+          <button class="browse-btn" id="sfx-browse-folder">&#8230;</button>
+        </div>
+        <div class="whisper-hint">Only .mp3 and .wav files are listed &middot; click one to add it at the current playhead position</div>
+      </div>
+
+      <div class="card">
+        <div class="settings-section-title">Sounds</div>
+        <input type="search" class="list-search" id="search-sfx" placeholder="Search...">
+        <div class="history-list" id="sfx-list">
+          <div class="history-empty">No folder selected</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ PAGE: FLOWFRAME ══════════════ -->
+    <div class="page" id="page-flowframe" hidden>
+
+      <div class="card">
+        <div class="settings-section-title">Video Library Folder</div>
+        <div class="field-input-row">
+          <input type="text" id="flowframe-folder-path" placeholder="No folder selected" readonly>
+          <button class="browse-btn" id="flowframe-browse-folder">&#8230;</button>
+        </div>
+        <div class="whisper-hint">Pick a root folder containing subfolders of videos &middot; only folders that actually contain videos are listed</div>
+      </div>
+
+      <div class="card">
+        <div class="settings-section-title">Categories</div>
+        <div class="history-list" id="flowframe-list">
+          <div class="history-empty">No folder selected</div>
+        </div>
+      </div>
+
+      <div class="card" id="flowframe-import-card" hidden>
+        <div class="settings-section-title">Import from "<span id="flowframe-selected-name"></span>"</div>
+        <div class="field-group">
+          <label class="field-label">Number of videos</label>
+          <input type="number" id="flowframe-count" class="field-input-row-number" min="1" max="50" value="3">
+        </div>
+        <button class="download-btn" id="flowframe-import-btn" style="width:100%">
+          <span id="flowframe-import-btn-label">Import (3 videos)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════════ PAGE: OVERLAY ══════════════ -->
+    <div class="page" id="page-overlay" hidden>
+
+      <div class="card">
+        <div class="settings-section-title">Overlay Folder</div>
+        <div class="field-input-row">
+          <input type="text" id="overlay-folder-path" placeholder="No folder selected" readonly>
+          <button class="browse-btn" id="overlay-browse-folder">&#8230;</button>
+        </div>
+        <div class="whisper-hint">Only video files are listed &middot; hover to preview &middot; click to add it at the current playhead position</div>
+      </div>
+
+      <div class="card">
+        <div class="settings-section-title">Overlays</div>
+        <input type="search" class="list-search" id="search-overlay" placeholder="Search...">
+        <div class="overlay-grid" id="overlay-grid">
+          <div class="history-empty">No folder selected</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ PAGE: PROJECT FILES ══════════════ -->
+    <div class="page" id="page-projectfiles" hidden>
+
+      <div class="card">
+        <div class="settings-section-title">Project Files Folder</div>
+        <div class="field-input-row">
+          <input type="text" id="projectfiles-folder-path" placeholder="No folder selected" readonly>
+          <button class="browse-btn" id="projectfiles-browse-folder">&#8230;</button>
+        </div>
+        <div class="whisper-hint">Only .aep files are listed &middot; check the ones you want, then import</div>
+      </div>
+
+      <div class="card">
+        <div class="settings-section-title">Projects</div>
+        <div class="history-list" id="projectfiles-list">
+          <div class="history-empty">No folder selected</div>
+        </div>
+        <button class="download-btn" id="projectfiles-import-btn" style="width:100%; margin-top:10px;" disabled>
+          <span id="projectfiles-import-btn-label">Import Selected (0)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════════ PAGE: CONSOLE ══════════════ -->
+    <div class="page" id="page-console" hidden>
+      <button class="page-back-btn" data-back="more">More</button>
+      <div class="card status-card">
+        <div class="status-top">
+          <div class="state-label" id="state-label">Ready</div>
+          <div class="detail-label" id="detail-label"></div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <textarea id="log-box" readonly spellcheck="false"></textarea>
+      </div>
+    </div>
+
+    <!-- ══════════════ PAGE: SETTINGS ══════════════ -->
+    <div class="page" id="page-settings" hidden>
+
+      <div class="chips settings-nav"><button class="chip active" data-show="look">Look</button><button class="chip" data-show="tabs">Tabs</button><button class="chip" data-show="system">System</button></div>
+
+      <div class="card" data-sec="look">
+        <div class="settings-section-title">Colors &amp; font</div>
+        <div class="theme-toggle" id="theme-toggle">
+          <button class="theme-btn" data-theme="dark">
+            <svg
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+            <span>Dark</span>
+          </button>
+          <button class="theme-btn" data-theme="light">
+            <svg
+  class="lucide lucide-sun"
+  xmlns="http://www.w3.org/2000/svg"
+  width="15"
+  height="15"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg>
+            <span>Light</span>
+          </button>
+        </div>
+        <label class="field-label">Accent color</label>
+        <div class="swatches"><button class="swatch" data-color="#A8A2D8" style="background:#A8A2D8" title="#A8A2D8"></button><button class="swatch" data-color="#D3A1B4" style="background:#D3A1B4" title="#D3A1B4"></button><button class="swatch" data-color="#CFB394" style="background:#CFB394" title="#CFB394"></button><button class="swatch" data-color="#9DBFAA" style="background:#9DBFAA" title="#9DBFAA"></button><button class="swatch" data-color="#98B4CF" style="background:#98B4CF" title="#98B4CF"></button><button class="swatch" data-color="#C9C9CF" style="background:#C9C9CF" title="#C9C9CF"></button><input type="color" id="accent-color-picker" value="#A8A2D8" title="Custom"></div>
+        <span class="accent-hex" id="accent-hex">#A8A2D8</span>
+        <label class="field-label">Mood</label>
+        <div class="chips mood-chips"><button class="chip" data-mood="graphite">Graphite</button><button class="chip" data-mood="plum">Plum</button><button class="chip" data-mood="night">Night</button><button class="chip" data-mood="forest">Forest</button></div>
+        <label class="field-label">Font</label>
+        <div class="chips font-chips"><button class="chip" data-font="outfit">Outfit</button><button class="chip" data-font="sora">Sora</button><button class="chip" data-font="jakarta">Jakarta</button></div>
+        <label class="slider-row"><span>Corners</span><input type="range" id="set-radius" min="4" max="22"><output></output></label>
+      </div>
+
+      <div class="card" data-sec="look">
+        <div class="settings-section-title">Background</div>
+        <div class="field-input-row">
+          <input type="text" id="bg-path" placeholder="Image, GIF or video" readonly>
+          <button class="browse-btn" id="bg-browse">&#8230;</button>
+        </div>
+        <button class="secondary-btn" id="bg-clear">Remove background</button>
+        <label class="slider-row"><span>Darken</span><input type="range" id="set-bgdim" min="0" max="90"><output></output></label>
+        <label class="slider-row"><span>Blur</span><input type="range" id="set-bgblur" min="0" max="20"><output></output></label>
+        <label class="slider-row"><span>Card opacity</span><input type="range" id="set-panel" min="20" max="100"><output></output></label>
+        <div class="whisper-hint">PNG, JPG, WEBP, GIF, MP4, WEBM &middot; videos loop without sound</div>
+      </div>
+
+      <div class="card" data-sec="look">
+        <div class="settings-section-title">Saved themes</div>
+        <div id="theme-list"></div>
+        <input type="text" class="list-search" id="theme-name" placeholder="Theme name">
+        <button class="secondary-btn" id="theme-save">Save current look</button>
+      </div>
+
+      <div class="card" data-sec="tabs" hidden>
+        <div class="settings-section-title">Order and visibility</div>
+        <div id="tab-list"></div>
+        <div class="whisper-hint">Untick a tab to hide it</div>
+      </div>
+
+      <button class="secondary-btn" id="look-reset" data-sec="look">Reset appearance</button>
+      <div class="card" data-sec="system" hidden>
+        <div class="settings-section-title">Backup</div>
+        <div class="action-row"><button class="secondary-btn" id="presets-export" data-ic="upload">Export presets</button><button class="secondary-btn" id="presets-import" data-ic="download">Import presets</button></div>
+        <div class="whisper-hint">Curves, themes, favorites and list order</div>
+      </div>
+
+      <div class="card" data-sec="system" hidden>
+        <div class="settings-section-title">Tool paths</div>
+
+        <div class="field-group">
+          <label class="field-label">yt-dlp path <span class="field-hint">(empty = auto-detect)</span></label>
+          <div class="field-input-row">
+            <input type="text" id="set-ytdlp">
+            <button class="browse-btn" data-target="set-ytdlp" data-kind="file">&#8230;</button>
+          </div>
+          <div class="ytdlp-update-row">
+            <span class="ytdlp-version" id="ytdlp-version">version: —</span>
+            <button class="ytdlp-update-btn" id="ytdlp-update-btn">Check for updates</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">ffmpeg path <span class="field-hint">(empty = auto-detect)</span></label>
+          <div class="field-input-row">
+            <input type="text" id="set-ffmpeg">
+            <button class="browse-btn" data-target="set-ffmpeg" data-kind="file">&#8230;</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">ffprobe path <span class="field-hint">(empty = auto-detect)</span></label>
+          <div class="field-input-row">
+            <input type="text" id="set-ffprobe">
+            <button class="browse-btn" data-target="set-ffprobe" data-kind="file">&#8230;</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">gallery-dl path <span class="field-hint">(optional)</span></label>
+          <div class="field-input-row">
+            <input type="text" id="set-gallerydl">
+            <button class="browse-btn" data-target="set-gallerydl" data-kind="file">&#8230;</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Deno path <span class="field-hint">(optional, reliable YouTube extraction)</span></label>
+          <div class="field-input-row">
+            <input type="text" id="set-deno">
+            <button class="browse-btn" data-target="set-deno" data-kind="file">&#8230;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" data-sec="system" hidden>
+        <div class="settings-section-title">Storage</div>
+        <div class="field-group">
+          <label class="field-label">Download folder</label>
+          <div class="field-input-row">
+            <input type="text" id="set-downloadFolder">
+            <button class="browse-btn" data-target="set-downloadFolder" data-kind="folder">&#8230;</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="settings-save" class="download-btn">
+        <span>Save settings</span>
+      </button>
+      <div class="whisper-hint" id="app-version" hidden></div>
+      <div class="whisper-hint">Miku 2.7.6</div>
+    </div>
+
+  </div>
+
+  <!-- NAVIGATION latérale -->
+  <div id="bottom-nav">
+    <img id="app-icon" src="icons/app-icon.png" alt="Miku">
+    <button class="nav-btn" data-page="curves" title="Curves">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><path d="M5 17A12 12 0 0 1 17 5"/></svg>
+      <span>Curves</span>
+    </button>
+    <button class="nav-btn active" data-page="download" title="Download">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></svg>
+      <span>Download</span>
+    </button>
+    <button class="nav-btn" data-page="comps" title="My Comps">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></svg>
+      <span>Comps</span>
+    </button>
+    <button class="nav-btn" data-page="add" title="Add Assets">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg>
+      <span>Add</span>
+    </button>
+    <button class="nav-btn" data-page="captions" hidden></button>
+    <button class="nav-btn" data-page="autobeat" hidden></button>
+    <button class="nav-btn" data-page="vocalremover" title="Vocals">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /><path d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" x2="12" y1="19" y2="22" /></svg>
+      <span>Vocals</span>
+    </button>
+    <button class="nav-btn" data-page="utils" title="Utils">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+      <span>Utils</span>
+    </button>
+    <button class="nav-btn" data-page="settings" title="Settings">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></svg>
+      <span>Settings</span>
+    </button>
+  </div>
+
+</div>
+
+<div id="toast"></div>
+</body>
+</html>
